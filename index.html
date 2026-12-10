@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="整理多餘空白並即時計算文字字元、詞數與行數。">
+  <title>文字清理與字數統計</title>
+  <style>
+    :root { font-family: system-ui, -apple-system, "Noto Sans TC", sans-serif; color: #352d42; background: #f8f4fa; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 18px; }
+    main { width: min(100%, 900px); margin: 0 auto; padding: clamp(22px, 5vw, 38px); background: white; border: 1px solid #ebdeef; border-radius: 22px; box-shadow: 0 18px 60px #38204a12; }
+    h1 { margin: 0 0 8px; font-size: 1.8rem; } .intro { color: #6e6278; margin: 0 0 24px; }
+    label { display: block; font-weight: 650; margin: 18px 0 7px; }
+    textarea { width: 100%; min-height: 180px; padding: 14px; border: 1px solid #d9cde0; border-radius: 12px; font: inherit; line-height: 1.65; resize: vertical; }
+    textarea:focus { outline: 3px solid #e6c9f0; border-color: #8947a0; }
+    #stats { color: #66576f; background: #faf6fc; padding: 11px 13px; border-radius: 9px; font-size: .94rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
+    button { padding: 12px 18px; border: 0; border-radius: 10px; background: #804394; color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:hover { background: #69347c; } button.secondary { background: #eee6f1; color: #493653; } button.secondary:hover { background: #e3d6e9; }
+    footer { color: #7d7184; font-size: .88rem; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>文字清理與字數統計</h1>
+    <p class="intro">貼上文字，即時查看統計；一鍵整理每行多餘空白，保留原本換行。</p>
+    <label for="input">原始文字</label>
+    <textarea id="input" placeholder="在這裡貼上或輸入文字……"></textarea>
+    <p id="stats" aria-live="polite">字元 0 個・詞數 0 個・0 行</p>
+    <div class="actions">
+      <button id="clean" type="button">整理空白並產生結果</button>
+      <button id="clear" class="secondary" type="button">清除內容</button>
+    </div>
+    <label for="output">整理後的文字</label>
+    <textarea id="output" placeholder="整理結果會顯示在這裡，可自行選取複製。"></textarea>
+    <footer>字元數會計入空白與換行；詞數以空白分隔。中文沒有空格的句子會視為一個詞。內容只在本機瀏覽器處理。</footer>
+  </main>
+  <script src="logic.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
